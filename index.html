@@ -1,0 +1,868 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Generator RPBCPM</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <style>
+        @media print {
+            body {
+                margin: 0;
+                padding: 0;
+            }
+            .no-print {
+                display: none !important;
+            }
+            .print-container {
+                margin: 0 !important;
+                padding: 0 !important;
+                width: 100% !important;
+            }
+            .page-break {
+                page-break-after: always;
+            }
+        }
+        .page-a4 {
+            width: 21cm;
+            min-height: 29.7cm;
+            padding: 1.5cm 2cm 1.5cm 2cm;
+            margin: 0 auto;
+            background: white;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        .header-title {
+            text-align: center;
+            margin-bottom: 1.5rem;
+        }
+        .form-section {
+            margin-bottom: 1.5rem;
+        }
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1rem;
+        }
+        .form-group {
+            margin-bottom: 1rem;
+        }
+        .output-section {
+            margin-top: 2rem;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        th, td {
+            border: 1px solid #ddd;
+            padding: 8px;
+            text-align: left;
+        }
+        th {
+            background-color: #f2f2f2;
+        }
+        .text-justify {
+            text-align: justify;
+        }
+    </style>
+</head>
+<body class="bg-gray-100 p-4">
+    <div class="container mx-auto">
+        <!-- Header -->
+        <div class="header-title bg-white p-6 rounded-lg shadow-md mb-6">
+            <h1 class="text-2xl font-bold text-blue-800">Generator Rencana Pembelajaran Berbasis Cinta dan Pembelajaran Mendalam (RPBCPM)</h1>
+            <p class="text-lg text-gray-600 mt-2">Anang Maulana, S.Pd, M.Pd (Pengawas Madrasah POKJAWASMAD KEMENAG Kab. Kuningan)</p>
+        </div>
+
+        <!-- Form Input -->
+        <div class="bg-white p-6 rounded-lg shadow-md mb-6 no-print">
+            <h2 class="text-xl font-bold mb-4 text-blue-700">Form Input RPBCPM</h2>
+            
+            <form id="rppForm">
+                <div class="form-grid">
+                    <!-- Identitas Madrasah dan Guru -->
+                    <div class="form-section">
+                        <h3 class="text-lg font-semibold mb-2 text-blue-600">Identitas Madrasah dan Guru</h3>
+                        <div class="form-group">
+                            <label class="block text-gray-700 mb-1">Nama Madrasah</label>
+                            <input type="text" id="madrasah" class="w-full p-2 border rounded" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="block text-gray-700 mb-1">Nama Guru</label>
+                            <input type="text" id="guru" class="w-full p-2 border rounded" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="block text-gray-700 mb-1">NIP Guru</label>
+                            <input type="text" id="nipGuru" class="w-full p-2 border rounded" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="block text-gray-700 mb-1">Nama Kepala Madrasah</label>
+                            <input type="text" id="kepalaMadrasah" class="w-full p-2 border rounded" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="block text-gray-700 mb-1">NIP Kepala Madrasah</label>
+                            <input type="text" id="nipKepala" class="w-full p-2 border rounded" required>
+                        </div>
+                    </div>
+
+                    <!-- Informasi Pembelajaran -->
+                    <div class="form-section">
+                        <h3 class="text-lg font-semibold mb-2 text-blue-600">Informasi Pembelajaran</h3>
+                        <div class="form-group">
+                            <label class="block text-gray-700 mb-1">Jenjang Pendidikan</label>
+                            <select id="jenjang" class="w-full p-2 border rounded" required>
+                                <option value="">Pilih Jenjang</option>
+                                <option value="MI">MI</option>
+                                <option value="MTs">MTs</option>
+                                <option value="MA">MA</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label class="block text-gray-700 mb-1">Kelas</label>
+                            <select id="kelas" class="w-full p-2 border rounded" required>
+                                <option value="">Pilih Kelas</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label class="block text-gray-700 mb-1">Mata Pelajaran</label>
+                            <input type="text" id="mapel" class="w-full p-2 border rounded" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="block text-gray-700 mb-1">Fase</label>
+                            <select id="fase" class="w-full p-2 border rounded" required>
+                                <option value="">Pilih Fase</option>
+                                <option value="C">C</option>
+                                <option value="D">D</option>
+                                <option value="E">E</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label class="block text-gray-700 mb-1">Semester</label>
+                            <select id="semester" class="w-full p-2 border rounded" required>
+                                <option value="">Pilih Semester</option>
+                                <option value="Ganjil">Ganjil</option>
+                                <option value="Genap">Genap</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label class="block text-gray-700 mb-1">Tahun Pelajaran</label>
+                            <input type="text" id="tahunPelajaran" class="w-full p-2 border rounded" required>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Materi dan Tema -->
+                <div class="form-section">
+                    <h3 class="text-lg font-semibold mb-2 text-blue-600">Materi dan Tema</h3>
+                    <div class="form-group">
+                        <label class="block text-gray-700 mb-1">Materi Pokok</label>
+                        <textarea id="materiPokok" class="w-full p-2 border rounded" rows="3" required></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label class="block text-gray-700 mb-1">Tema Insersi</label>
+                        <div class="flex flex-wrap gap-2">
+                            <label class="inline-flex items-center">
+                                <input type="checkbox" class="form-checkbox" value="Cinta pada Allah SWT">
+                                <span class="ml-2">Cinta pada Allah SWT</span>
+                            </label>
+                            <label class="inline-flex items-center">
+                                <input type="checkbox" class="form-checkbox" value="Cinta pada diri dan sesama">
+                                <span class="ml-2">Cinta pada diri dan sesama</span>
+                            </label>
+                            <label class="inline-flex items-center">
+                                <input type="checkbox" class="form-checkbox" value="Cinta pada lingkungan">
+                                <span class="ml-2">Cinta pada lingkungan</span>
+                            </label>
+                            <label class="inline-flex items-center">
+                                <input type="checkbox" class="form-checkbox" value="Cinta pada ilmu pengetahuan">
+                                <span class="ml-2">Cinta pada ilmu pengetahuan</span>
+                            </label>
+                            <label class="inline-flex items-center">
+                                <input type="checkbox" class="form-checkbox" value="Cinta pada tanah air dan bangsa">
+                                <span class="ml-2">Cinta pada tanah air dan bangsa</span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Alokasi Waktu dan Capaian -->
+                <div class="form-grid">
+                    <div class="form-section">
+                        <h3 class="text-lg font-semibold mb-2 text-blue-600">Alokasi Waktu</h3>
+                        <div class="form-group">
+                            <select id="alokasiWaktu" class="w-full p-2 border rounded" required>
+                                <option value="">Pilih Alokasi Waktu</option>
+                                <option value="2 JP × 35 menit">2 JP × 35 menit</option>
+                                <option value="3 JP x 35 menit">3 JP x 35 menit</option>
+                                <option value="2 JP x 40 menit">2 JP x 40 menit</option>
+                                <option value="3 JP x 40 menit">3 JP x 40 menit</option>
+                                <option value="2 JP x 45 menit">2 JP x 45 menit</option>
+                                <option value="3 JP × 45 menit">3 JP × 45 menit</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-section">
+                        <h3 class="text-lg font-semibold mb-2 text-blue-600">Capaian Pembelajaran</h3>
+                        <div class="form-group">
+                            <textarea id="capaianPembelajaran" class="w-full p-2 border rounded" rows="3" required></textarea>
+                        </div>
+                        <button type="button" id="generateTP" class="bg-blue-500 text-white px-4 py-2 rounded hover:bg-blue-600">Generate Tujuan Pembelajaran</button>
+                    </div>
+                </div>
+
+                <!-- Tujuan Pembelajaran -->
+                <div class="form-section">
+                    <h3 class="text-lg font-semibold mb-2 text-blue-600">Tujuan Pembelajaran</h3>
+                    <div class="form-group">
+                        <textarea id="tujuanPembelajaran" class="w-full p-2 border rounded" rows="3" readonly></textarea>
+                    </div>
+                    <button type="button" id="generateATP" class="bg-blue-500 text-white px-4 py-2 rounded hover:bg-blue-600">Generate ATP & IKTP</button>
+                </div>
+
+                <!-- Alur Tujuan Pembelajaran dan IKTP -->
+                <div class="form-grid">
+                    <div class="form-section">
+                        <h3 class="text-lg font-semibold mb-2 text-blue-600">Alur Tujuan Pembelajaran</h3>
+                        <div class="form-group">
+                            <textarea id="alurTP" class="w-full p-2 border rounded" rows="3" readonly></textarea>
+                        </div>
+                    </div>
+
+                    <div class="form-section">
+                        <h3 class="text-lg font-semibold mb-2 text-blue-600">Indikator Ketercapaian Tujuan Pembelajaran (IKTP)</h3>
+                        <div class="form-group">
+                            <textarea id="iktp" class="w-full p-2 border rounded" rows="3" readonly></textarea>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Model Pembelajaran dan Dimensi Lulusan -->
+                <div class="form-grid">
+                    <div class="form-section">
+                        <h3 class="text-lg font-semibold mb-2 text-blue-600">Model Pembelajaran</h3>
+                        <div class="form-group">
+                            <select id="modelPembelajaran" class="w-full p-2 border rounded" required>
+                                <option value="">Pilih Model Pembelajaran</option>
+                                <option value="Inkuiri-Discovery">Inkuiri-Discovery</option>
+                                <option value="PjBL">PjBL</option>
+                                <option value="Problem Solving">Problem Solving</option>
+                                <option value="Game Based Learning">Game Based Learning</option>
+                                <option value="Station Learning">Station Learning</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-section">
+                        <h3 class="text-lg font-semibold mb-2 text-blue-600">Dimensi Lulusan</h3>
+                        <div class="flex flex-wrap gap-2">
+                            <label class="inline-flex items-center">
+                                <input type="checkbox" class="form-checkbox" value="Keimanan & Ketakwaan">
+                                <span class="ml-2">Keimanan & Ketakwaan</span>
+                            </label>
+                            <label class="inline-flex items-center">
+                                <input type="checkbox" class="form-checkbox" value="Kewargaan">
+                                <span class="ml-2">Kewargaan</span>
+                            </label>
+                            <label class="inline-flex items-center">
+                                <input type="checkbox" class="form-checkbox" value="Penalaran Kritis">
+                                <span class="ml-2">Penalaran Kritis</span>
+                            </label>
+                            <label class="inline-flex items-center">
+                                <input type="checkbox" class="form-checkbox" value="Kreativitas">
+                                <span class="ml-2">Kreativitas</span>
+                            </label>
+                            <label class="inline-flex items-center">
+                                <input type="checkbox" class="form-checkbox" value="Kolaborasi">
+                                <span class="ml-2">Kolaborasi</span>
+                            </label>
+                            <label class="inline-flex items-center">
+                                <input type="checkbox" class="form-checkbox" value="Kemandirian">
+                                <span class="ml-2">Kemandirian</span>
+                            </label>
+                            <label class="inline-flex items-center">
+                                <input type="checkbox" class="form-checkbox" value="Kesehatan">
+                                <span class="ml-2">Kesehatan</span>
+                            </label>
+                            <label class="inline-flex items-center">
+                                <input type="checkbox" class="form-checkbox" value="Komunikasi">
+                                <span class="ml-2">Komunikasi</span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Asesmen -->
+                <div class="form-section">
+                    <h3 class="text-lg font-semibold mb-2 text-blue-600">Asesmen</h3>
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label class="block text-gray-700 mb-1">Jenis Soal</label>
+                            <div class="flex flex-wrap gap-2">
+                                <label class="inline-flex items-center">
+                                    <input type="checkbox" class="form-checkbox" value="Pilihan Ganda">
+                                    <span class="ml-2">Pilihan Ganda</span>
+                                </label>
+                                <label class="inline-flex items-center">
+                                    <input type="checkbox" class="form-checkbox" value="Uraian">
+                                    <span class="ml-2">Uraian</span>
+                                </label>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="block text-gray-700 mb-1">Option Untuk Pilihan Ganda</label>
+                            <select id="optionPG" class="w-full p-2 border rounded">
+                                <option value="">Pilih Jumlah Option</option>
+                                <option value="3">3</option>
+                                <option value="4">4</option>
+                                <option value="5">5</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label class="block text-gray-700 mb-1">Jumlah Soal</label>
+                            <select id="jumlahSoal" class="w-full p-2 border rounded">
+                                <option value="">Pilih Jumlah Soal</option>
+                                <option value="5">5</option>
+                                <option value="10">10</option>
+                                <option value="15">15</option>
+                                <option value="20">20</option>
+                                <option value="25">25</option>
+                                <option value="30">30</option>
+                                <option value="35">35</option>
+                                <option value="40">40</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Lokasi dan Tanggal -->
+                <div class="form-grid">
+                    <div class="form-section">
+                        <h3 class="text-lg font-semibold mb-2 text-blue-600">Lokasi</h3>
+                        <div class="form-group">
+                            <input type="text" id="kota" class="w-full p-2 border rounded" required>
+                        </div>
+                    </div>
+                    <div class="form-section">
+                        <h3 class="text-lg font-semibold mb-2 text-blue-600">Tanggal Pembuatan</h3>
+                        <div class="form-group">
+                            <input type="date" id="tanggal" class="w-full p-2 border rounded" required>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tombol Generate -->
+                <div class="flex justify-center mt-6">
+                    <button type="button" id="generateRPP" class="bg-green-500 text-white px-6 py-3 rounded-lg hover:bg-green-600 font-bold">Generate RPP Lengkap</button>
+                </div>
+            </form>
+        </div>
+
+        <!-- Output RPP -->
+        <div id="outputRPP" class="output-section hidden">
+            <div class="flex justify-between mb-4 no-print">
+                <button id="printWord" class="bg-blue-500 text-white px-4 py-2 rounded hover:bg-blue-600">Cetak Ms Word</button>
+                <button id="printPDF" class="bg-red-500 text-white px-4 py-2 rounded hover:bg-red-600">Cetak PDF</button>
+            </div>
+            
+            <div id="rppContent" class="page-a4 print-container">
+                <!-- Konten RPP akan diisi oleh JavaScript -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Inisialisasi pilihan kelas berdasarkan jenjang
+        document.getElementById('jenjang').addEventListener('change', function() {
+            const jenjang = this.value;
+            const kelasSelect = document.getElementById('kelas');
+            kelasSelect.innerHTML = '<option value="">Pilih Kelas</option>';
+            
+            if (jenjang === 'MI') {
+                for (let i = 1; i <= 6; i++) {
+                    const option = document.createElement('option');
+                    option.value = i;
+                    option.textContent = `Kelas ${i}`;
+                    kelasSelect.appendChild(option);
+                }
+            } else if (jenjang === 'MTs') {
+                for (let i = 7; i <= 9; i++) {
+                    const option = document.createElement('option');
+                    option.value = i;
+                    option.textContent = `Kelas ${i}`;
+                    kelasSelect.appendChild(option);
+                }
+            } else if (jenjang === 'MA') {
+                for (let i = 10; i <= 12; i++) {
+                    const option = document.createElement('option');
+                    option.value = i;
+                    option.textContent = `Kelas ${i}`;
+                    kelasSelect.appendChild(option);
+                }
+            }
+        });
+
+        // Fungsi untuk generate Tujuan Pembelajaran
+        document.getElementById('generateTP').addEventListener('click', function() {
+            const capaian = document.getElementById('capaianPembelajaran').value;
+            const materi = document.getElementById('materiPokok').value;
+            
+            if (!capaian || !materi) {
+                alert('Harap isi Capaian Pembelajaran dan Materi Pokok terlebih dahulu');
+                return;
+            }
+            
+            // Simulasi AI - dalam implementasi nyata, ini akan memanggil API AI
+            const tujuanPembelajaran = generateTujuanPembelajaran(capaian, materi);
+            document.getElementById('tujuanPembelajaran').value = tujuanPembelajaran;
+        });
+
+        // Fungsi untuk generate ATP & IKTP
+        document.getElementById('generateATP').addEventListener('click', function() {
+            const tujuan = document.getElementById('tujuanPembelajaran').value;
+            
+            if (!tujuan) {
+                alert('Harap generate Tujuan Pembelajaran terlebih dahulu');
+                return;
+            }
+            
+            // Simulasi AI - dalam implementasi nyata, ini akan memanggil API AI
+            const atp = generateATP(tujuan);
+            const iktp = generateIKTP(tujuan);
+            
+            document.getElementById('alurTP').value = atp;
+            document.getElementById('iktp').value = iktp;
+        });
+
+        // Fungsi untuk generate RPP lengkap
+        document.getElementById('generateRPP').addEventListener('click', function() {
+            // Validasi form
+            if (!validateForm()) {
+                alert('Harap lengkapi semua field yang wajib diisi');
+                return;
+            }
+            
+            // Generate RPP
+            generateRPP();
+            
+            // Tampilkan output
+            document.getElementById('outputRPP').classList.remove('hidden');
+        });
+
+        // Fungsi untuk cetak ke PDF
+        document.getElementById('printPDF').addEventListener('click', function() {
+            const element = document.getElementById('rppContent');
+            const opt = {
+                margin: [1.5, 2, 1.5, 1.5], // top, left, bottom, right
+                filename: 'RPP_Generated.pdf',
+                image: { type: 'jpeg', quality: 0.98 },
+                html2canvas: { scale: 2 },
+                jsPDF: { unit: 'cm', format: 'a4', orientation: 'portrait' }
+            };
+            
+            html2pdf().set(opt).from(element).save();
+        });
+
+        // Fungsi untuk cetak ke Word (simulasi)
+        document.getElementById('printWord').addEventListener('click', function() {
+            alert('Fitur cetak ke Word akan membuka dokumen dalam format yang dapat disalin ke Microsoft Word. Silakan salin konten RPP di atas dan tempel ke dokumen Word.');
+            
+            // Dalam implementasi nyata, ini akan menggunakan library seperti docx.js
+            // atau mengirim data ke server untuk menghasilkan file Word
+        });
+
+        // Fungsi validasi form
+        function validateForm() {
+            const requiredFields = document.querySelectorAll('input[required], select[required], textarea[required]');
+            for (let field of requiredFields) {
+                if (!field.value.trim()) {
+                    return false;
+                }
+            }
+            return true;
+        }
+
+        // Fungsi simulasi AI untuk generate Tujuan Pembelajaran
+        function generateTujuanPembelajaran(capaian, materi) {
+            // Dalam implementasi nyata, ini akan memanggil API AI
+            // Berikut adalah contoh output simulasi
+            return `1. Siswa mampu memahami konsep ${materi} dengan baik.
+2. Siswa dapat menerapkan ${materi} dalam kehidupan sehari-hari.
+3. Siswa mampu menganalisis permasalahan terkait ${materi} dan memberikan solusi.
+4. Siswa dapat menunjukkan sikap positif dalam pembelajaran ${materi}.`;
+        }
+
+        // Fungsi simulasi AI untuk generate ATP
+        function generateATP(tujuan) {
+            // Dalam implementasi nyata, ini akan memanggil API AI
+            return `Alur tujuan pembelajaran disusun berdasarkan kompetensi dasar yang harus dicapai siswa. ATP mencakup pemahaman konsep, penerapan dalam konteks nyata, dan pengembangan sikap positif terhadap materi pembelajaran.`;
+        }
+
+        // Fungsi simulasi AI untuk generate IKTP
+        function generateIKTP(tujuan) {
+            // Dalam implementasi nyata, ini akan memanggil API AI
+            return `1. Siswa dapat menjelaskan konsep dengan benar (80% ketepatan).
+2. Siswa dapat menyelesaikan masalah terkait materi dengan tepat.
+3. Siswa dapat menunjukkan sikap kolaboratif dalam diskusi kelompok.
+4. Siswa dapat membuat karya/produk yang relevan dengan materi.`;
+        }
+
+        // Fungsi utama untuk generate RPP
+        function generateRPP() {
+            // Ambil semua nilai dari form
+            const madrasah = document.getElementById('madrasah').value;
+            const guru = document.getElementById('guru').value;
+            const nipGuru = document.getElementById('nipGuru').value;
+            const kepalaMadrasah = document.getElementById('kepalaMadrasah').value;
+            const nipKepala = document.getElementById('nipKepala').value;
+            const jenjang = document.getElementById('jenjang').value;
+            const kelas = document.getElementById('kelas').value;
+            const mapel = document.getElementById('mapel').value;
+            const fase = document.getElementById('fase').value;
+            const semester = document.getElementById('semester').value;
+            const tahunPelajaran = document.getElementById('tahunPelajaran').value;
+            const materiPokok = document.getElementById('materiPokok').value;
+            const temaInsersi = Array.from(document.querySelectorAll('input[value^="Cinta"]:checked')).map(cb => cb.value).join(', ');
+            const alokasiWaktu = document.getElementById('alokasiWaktu').value;
+            const capaianPembelajaran = document.getElementById('capaianPembelajaran').value;
+            const tujuanPembelajaran = document.getElementById('tujuanPembelajaran').value;
+            const alurTP = document.getElementById('alurTP').value;
+            const iktp = document.getElementById('iktp').value;
+            const modelPembelajaran = document.getElementById('modelPembelajaran').value;
+            const dimensiLulusan = Array.from(document.querySelectorAll('input[value^="Keimanan"], input[value^="Kewargaan"], input[value^="Penalaran"], input[value^="Kreativitas"], input[value^="Kolaborasi"], input[value^="Kemandirian"], input[value^="Kesehatan"], input[value^="Komunikasi"]:checked')).map(cb => cb.value).join(', ');
+            const jenisSoal = Array.from(document.querySelectorAll('input[value^="Pilihan"], input[value^="Uraian"]:checked')).map(cb => cb.value).join(', ');
+            const optionPG = document.getElementById('optionPG').value;
+            const jumlahSoal = document.getElementById('jumlahSoal').value;
+            const kota = document.getElementById('kota').value;
+            const tanggal = new Date(document.getElementById('tanggal').value).toLocaleDateString('id-ID', {
+                day: 'numeric',
+                month: 'long',
+                year: 'numeric'
+            });
+
+            // Generate konten RPP
+            const rppContent = document.getElementById('rppContent');
+            rppContent.innerHTML = `
+                <div class="text-center mb-6">
+                    <h1 class="text-xl font-bold">RENCANA PELAKSANAAN PEMBELAJARAN</h1>
+                    <h2 class="text-lg">Berbasis Cinta dan Pembelajaran Mendalam (RPBCPM)</h2>
+                </div>
+
+                <!-- Identitas -->
+                <table class="mb-4">
+                    <tr>
+                        <td width="30%">Nama Satuan Pendidikan</td>
+                        <td width="70%">: ${madrasah}</td>
+                    </tr>
+                    <tr>
+                        <td>Mata Pelajaran</td>
+                        <td>: ${mapel}</td>
+                    </tr>
+                    <tr>
+                        <td>Kelas/Semester</td>
+                        <td>: ${kelas}/${semester}</td>
+                    </tr>
+                    <tr>
+                        <td>Alokasi Waktu</td>
+                        <td>: ${alokasiWaktu}</td>
+                    </tr>
+                </table>
+
+                <!-- Identifikasi -->
+                <h3 class="font-bold mb-2">A. IDENTIFIKASI</h3>
+                <table class="mb-4">
+                    <tr>
+                        <td width="30%">Siswa</td>
+                        <td width="70%">: ${generateSiswaDescription(jenjang, kelas)}</td>
+                    </tr>
+                    <tr>
+                        <td>Insersi Kurikulum Berbasis Cinta</td>
+                        <td>: ${temaInsersi}</td>
+                    </tr>
+                    <tr>
+                        <td>&nbsp;&nbsp;- Materi</td>
+                        <td>: ${generateMateriInsersi(materiPokok, temaInsersi)}</td>
+                    </tr>
+                    <tr>
+                        <td>&nbsp;&nbsp;- Tujuan</td>
+                        <td>: ${generateTujuanInsersi(materiPokok, temaInsersi)}</td>
+                    </tr>
+                    <tr>
+                        <td>Capaian Dimensi Lulusan</td>
+                        <td>: ${dimensiLulusan}</td>
+                    </tr>
+                </table>
+
+                <!-- Desain Pembelajaran -->
+                <h3 class="font-bold mb-2">B. DESAIN PEMBELAJARAN</h3>
+                <table class="mb-4">
+                    <tr>
+                        <td width="30%">Capaian Pembelajaran</td>
+                        <td width="70%">: ${capaianPembelajaran}</td>
+                    </tr>
+                    <tr>
+                        <td>Lintas Disiplin Ilmu</td>
+                        <td>: ${generateLintasDisiplin(mapel, materiPokok)}</td>
+                    </tr>
+                    <tr>
+                        <td>Tujuan Pembelajaran</td>
+                        <td>: ${tujuanPembelajaran.replace(/\n/g, '<br>')}</td>
+                    </tr>
+                    <tr>
+                        <td>Topik Pembelajaran</td>
+                        <td>: ${generateTopikPembelajaran(materiPokok)}</td>
+                    </tr>
+                    <tr>
+                        <td>Praktik Pedagogis</td>
+                        <td>: ${modelPembelajaran}</td>
+                    </tr>
+                    <tr>
+                        <td>Kemitraan Pembelajaran</td>
+                        <td>: ${generateKemitraanPembelajaran()}</td>
+                    </tr>
+                    <tr>
+                        <td>Lingkungan Pembelajaran</td>
+                        <td>: ${generateLingkunganPembelajaran(modelPembelajaran)}</td>
+                    </tr>
+                    <tr>
+                        <td>Pemanfaatan Digital</td>
+                        <td>: ${generatePemanfaatanDigital(modelPembelajaran, materiPokok)}</td>
+                    </tr>
+                </table>
+
+                <!-- Pengalaman Belajar -->
+                <h3 class="font-bold mb-2">C. PENGALAMAN BELAJAR</h3>
+                <table class="mb-4">
+                    <tr>
+                        <th width="20%">Tahap</th>
+                        <th width="80%">Kegiatan</th>
+                    </tr>
+                    <tr>
+                        <td>Awal</td>
+                        <td>${generateKegiatanAwal(materiPokok, modelPembelajaran)}</td>
+                    </tr>
+                    <tr>
+                        <td>Inti</td>
+                        <td>${generateKegiatanInti(materiPokok, modelPembelajaran)}</td>
+                    </tr>
+                    <tr>
+                        <td>Memahami</td>
+                        <td>${generateMemahami(materiPokok)}</td>
+                    </tr>
+                    <tr>
+                        <td>Mengaplikasi</td>
+                        <td>${generateMengaplikasi(materiPokok, modelPembelajaran)}</td>
+                    </tr>
+                    <tr>
+                        <td>Merefleksi</td>
+                        <td>${generateMerefleksi(materiPokok, temaInsersi)}</td>
+                    </tr>
+                    <tr>
+                        <td>Penutup</td>
+                        <td>${generatePenutup(materiPokok)}</td>
+                    </tr>
+                </table>
+
+                <!-- Asesmen Pembelajaran -->
+                <h3 class="font-bold mb-2">D. ASESMEN PEMBELAJARAN</h3>
+                <table class="mb-4">
+                    <tr>
+                        <td width="30%">Asesmen Awal</td>
+                        <td width="70%">: ${generateAsesmenAwal(materiPokok)}</td>
+                    </tr>
+                    <tr>
+                        <td>Asesmen Proses</td>
+                        <td>: ${generateAsesmenProses(modelPembelajaran)}</td>
+                    </tr>
+                    <tr>
+                        <td>Asesmen Akhir</td>
+                        <td>: ${generateAsesmenAkhir(modelPembelajaran, materiPokok)}</td>
+                    </tr>
+                </table>
+
+                <!-- Alur Tujuan Pembelajaran -->
+                <h3 class="font-bold mb-2">E. ALUR TUJUAN PEMBELAJARAN</h3>
+                <p class="text-justify mb-4">${alurTP}</p>
+
+                <!-- Indikator Ketercapaian Tujuan Pembelajaran -->
+                <h3 class="font-bold mb-2">F. INDIKATOR KETERCAPAIAN TUJUAN PEMBELAJARAN (IKTP)</h3>
+                <p class="text-justify mb-4">${iktp}</p>
+
+                <!-- LKPD -->
+                <h3 class="font-bold mb-2">G. LEMBAR KERJA PESERTA DIDIK (LKPD)</h3>
+                <p class="text-justify mb-4">${generateLKPD(materiPokok, modelPembelajaran)}</p>
+
+                <!-- Instrumen Penilaian -->
+                <h3 class="font-bold mb-2">H. INSTRUMEN PENILAIAN</h3>
+                ${generateInstrumenPenilaian(jenisSoal, optionPG, jumlahSoal, materiPokok)}
+
+                <!-- Tanda Tangan -->
+                <div class="flex justify-between mt-8">
+                    <div>
+                        <p>${kota}, ${tanggal}</p>
+                        <p>Guru Mata Pelajaran</p>
+                        <br><br><br>
+                        <p><strong>${guru}</strong></p>
+                        <p>NIP: ${nipGuru}</p>
+                    </div>
+                    <div class="text-right">
+                        <p>Kepala Madrasah</p>
+                        <br><br><br>
+                        <p><strong>${kepalaMadrasah}</strong></p>
+                        <p>NIP: ${nipKepala}</p>
+                    </div>
+                </div>
+            `;
+        }
+
+        // Fungsi-fungsi bantuan untuk generate konten RPP
+        function generateSiswaDescription(jenjang, kelas) {
+            if (jenjang === 'MI') {
+                return `Siswa MI kelas ${kelas} dengan karakteristik usia 7-12 tahun yang sedang dalam tahap perkembangan kognitif konkret.`;
+            } else if (jenjang === 'MTs') {
+                return `Siswa MTs kelas ${kelas} dengan karakteristik usia 13-15 tahun yang sedang dalam tahap perkembangan remaja awal.`;
+            } else {
+                return `Siswa MA kelas ${kelas} dengan karakteristik usia 16-18 tahun yang sedang dalam tahap perkembangan remaja akhir.`;
+            }
+        }
+
+        function generateMateriInsersi(materi, tema) {
+            return `Integrasi nilai-nilai ${tema} dalam pembelajaran ${materi}.`;
+        }
+
+        function generateTujuanInsersi(materi, tema) {
+            return `Menginternalisasi nilai-nilai ${tema} melalui pemahaman dan penerapan ${materi}.`;
+        }
+
+        function generateLintasDisiplin(mapel, materi) {
+            return `Pembelajaran ${materi} pada mata pelajaran ${mapel} terintegrasi dengan nilai-nilai agama, sosial, dan sains.`;
+        }
+
+        function generateTopikPembelajaran(materi) {
+            return `Penerapan ${materi} dalam konteks kehidupan sehari-hari dengan pendekatan berbasis cinta.`;
+        }
+
+        function generateKemitraanPembelajaran() {
+            return `Kolaborasi antara guru, siswa, orang tua, dan komunitas dalam proses pembelajaran.`;
+        }
+
+        function generateLingkunganPembelajaran(model) {
+            return `Lingkungan pembelajaran yang mendukung model ${model} dengan suasana yang nyaman dan kondusif.`;
+        }
+
+        function generatePemanfaatanDigital(model, materi) {
+            return `Penggunaan platform digital seperti Google Classroom, Quizizz, dan Canva untuk mendukung pembelajaran ${materi} dengan model ${model}.`;
+        }
+
+        function generateKegiatanAwal(materi, model) {
+            return `1. Guru memberikan apersepsi melalui tayangan video terkait ${materi}.<br>
+                    2. Guru menyampaikan tujuan pembelajaran dan mengaitkannya dengan kehidupan sehari-hari.<br>
+                    3. Guru memotivasi siswa dengan mengaitkan materi dengan nilai-nilai cinta.`;
+        }
+
+        function generateKegiatanInti(materi, model) {
+            let kegiatan = '';
+            
+            if (model === 'Inkuiri-Discovery') {
+                kegiatan = `1. Guru memberikan masalah kontekstual terkait ${materi}.<br>
+                           2. Siswa melakukan eksplorasi dan investigasi untuk menemukan solusi.<br>
+                           3. Siswa menyajikan temuan mereka dalam diskusi kelas.`;
+            } else if (model === 'PjBL') {
+                kegiatan = `1. Guru memberikan proyek nyata terkait penerapan ${materi}.<br>
+                           2. Siswa bekerja dalam kelompok untuk merancang dan menyelesaikan proyek.<br>
+                           3. Siswa mempresentasikan hasil proyek mereka.`;
+            } else if (model === 'Problem Solving') {
+                kegiatan = `1. Guru memberikan masalah kompleks terkait ${materi}.<br>
+                           2. Siswa menganalisis masalah dan mengembangkan strategi penyelesaian.<br>
+                           3. Siswa menerapkan solusi dan mengevaluasi hasil.`;
+            } else if (model === 'Game Based Learning') {
+                kegiatan = `1. Guru menyiapkan permainan edukatif terkait ${materi}.<br>
+                           2. Siswa berpartisipasi dalam permainan sambil belajar konsep.<br>
+                           3. Siswa merefleksikan pembelajaran dari permainan.`;
+            } else {
+                kegiatan = `1. Guru menyiapkan beberapa stasiun pembelajaran dengan aktivitas berbeda.<br>
+                           2. Siswa bergerak dari satu stasiun ke stasiun lainnya.<br>
+                           3. Setiap stasiun memberikan pengalaman belajar yang berbeda tentang ${materi}.`;
+            }
+            
+            return kegiatan;
+        }
+
+        function generateMemahami(materi) {
+            return `Siswa diajak untuk memahami konsep ${materi} secara mendalam melalui kegiatan yang bermakna dan menggembirakan.`;
+        }
+
+        function generateMengaplikasi(materi, model) {
+            return `Siswa menerapkan pemahaman tentang ${materi} melalui aktivitas ${model} yang relevan dengan kehidupan sehari-hari.`;
+        }
+
+        function generateMerefleksi(materi, tema) {
+            return `Siswa merefleksikan pembelajaran ${materi} dengan mengaitkannya pada nilai-nilai ${tema}.`;
+        }
+
+        function generatePenutup(materi) {
+            return `1. Guru dan siswa menyimpulkan pembelajaran tentang ${materi}.<br>
+                    2. Guru memberikan umpan balik terhadap proses pembelajaran.<br>
+                    3. Guru memberikan tugas pengayaan dan remediasi.`;
+        }
+
+        function generateAsesmenAwal(materi) {
+            return `Diagnostik melalui tanya jawab dan kuis singkat untuk mengetahui pengetahuan awal siswa tentang ${materi}.`;
+        }
+
+        function generateAsesmenProses(model) {
+            return `Observasi partisipasi siswa, penilaian diskusi, dan rubrik kinerja selama proses pembelajaran dengan model ${model}.`;
+        }
+
+        function generateAsesmenAkhir(model, materi) {
+            if (model === 'PjBL') {
+                return `Penilaian produk akhir, presentasi, dan portofolio pembelajaran ${materi}.`;
+            } else {
+                return `Tes tertulis, tugas individu, dan presentasi hasil belajar tentang ${materi}.`;
+            }
+        }
+
+        function generateLKPD(materi, model) {
+            return `LKPD dirancang untuk memandu siswa dalam memahami dan menerapkan ${materi} melalui pendekatan ${model}. LKPD berisi panduan langkah-langkah, pertanyaan pemandu, dan ruang untuk mencatat hasil observasi atau eksperimen.`;
+        }
+
+        function generateInstrumenPenilaian(jenisSoal, optionPG, jumlahSoal, materi) {
+            let html = '';
+            
+            if (jenisSoal.includes('Pilihan Ganda')) {
+                html += `<h4 class="font-bold mt-4 mb-2">1. Soal Pilihan Ganda</h4>`;
+                html += `<p>Jumlah soal: ${jumlahSoal} dengan ${optionPG} pilihan jawaban</p>`;
+                html += `<div class="mt-2">`;
+                
+                // Contoh soal
+                html += `<p class="mb-2"><strong>Contoh Soal:</strong></p>`;
+                html += `<p class="mb-1">1. Pertanyaan contoh terkait ${materi}?</p>`;
+                html += `<p class="ml-4">A. Pilihan A</p>`;
+                html += `<p class="ml-4">B. Pilihan B</p>`;
+                html += `<p class="ml-4">C. Pilihan C</p>`;
+                if (optionPG >= 4) html += `<p class="ml-4">D. Pilihan D</p>`;
+                if (optionPG >= 5) html += `<p class="ml-4">E. Pilihan E</p>`;
+                html += `<p class="mt-1"><strong>Kunci Jawaban: A</strong></p>`;
+                
+                html += `</div>`;
+            }
+            
+            if (jenisSoal.includes('Uraian')) {
+                html += `<h4 class="font-bold mt-4 mb-2">2. Soal Uraian</h4>`;
+                html += `<p>Jumlah soal: ${Math.ceil(jumlahSoal / 2)}</p>`;
+                html += `<div class="mt-2">`;
+                
+                // Contoh soal
+                html += `<p class="mb-2"><strong>Contoh Soal:</strong></p>`;
+                html += `<p class="mb-1">1. Jelaskan konsep ${materi} dan berikan contoh penerapannya dalam kehidupan sehari-hari!</p>`;
+                html += `<p class="mt-1"><strong>Pembahasan:</strong> Jawaban mencakup penjelasan konsep ${materi} dan minimal 2 contoh penerapan yang relevan.</p>`;
+                
+                html += `</div>`;
+            }
+            
+            return html;
+        }
+    </script>
+</body>
+</html>
